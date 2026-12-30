@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taklimat Program Digitalisasi Jabatan</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            tealBrand: '#008069',
+            tealBright: '#00a388',
+            navyBrand: '#0a2540',
+            goldBrand: '#d9a73e',
+            goldBorder: '#e2c579',
+            goldSoft: '#fffaf0',
+            skySoft: '#dff3fa',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Latar belakang lembut inspirasi Reka Bentuk A */
+    body {
+      background: linear-gradient(180deg, #dff3fa 0%, #f2fafe 28%, #f8fafc 100%);
+      min-height: 100vh;
+    }
+
+    /* Reben lengkung di bahagian atas */
+    .top-ribbon {
+      height: 16px;
+      background: linear-gradient(90deg, #008069 0%, #00a388 55%, #d9a73e 100%);
+      border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    }
+
+    /* Gaya kad berbentuk pil Reka Bentuk A */
+    .pill-card {
+      background: linear-gradient(90deg, #ffffff 0%, #fffaf0 100%);
+      border: 1.5px solid #e2c579;
+      box-shadow: 0 4px 12px rgba(0, 128, 105, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pill-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 128, 105, 0.14);
+    }
+
+    /* Ikon bulat bergradien */
+    .pill-icon {
+      background: linear-gradient(135deg, #00a388, #008069);
+      box-shadow: 0 3px 8px rgba(0, 128, 105, 0.28);
+    }
+
+    /* Animasi lancar untuk akordion FAQ */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 300px;
+      opacity: 1;
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="text-navyBrand font-sans antialiased">
+
+  <!-- Reben Lengkung Atas -->
+  <div class="top-ribbon w-full"></div>
+
+  <!-- Bekas Utama Mesra Telefon -->
+  <main class="max-w-xl mx-auto px-4 sm:px-6 pt-6 pb-20">
+
+    <!-- ================= KEPALA HALAMAN ================= -->
+    <header class="mb-8">
+      <span class="inline-block text-xs font-bold uppercase tracking-wider text-tealBrand bg-[#d8f3ec] px-3 py-1.5 rounded-full mb-3">
+        Taklimat Staf Jabatan
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight text-navyBrand mb-3">
+        Program <span class="text-tealBrand">Digitalisasi</span> Jabatan
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+        Panduan ringkas objektif, tarikh penting, dan tindakan yang perlu diambil oleh semua staf bagi memastikan peralihan yang lancar pada tahun 2027.
+      </p>
+
+      <!-- Navigasi Pantas -->
+      <nav class="flex flex-wrap gap-2 mt-5" aria-label="Pautan bahagian">
+        <a href="#objektif" class="text-xs sm:text-sm font-semibold text-tealBrand bg-white border border-[#cce7e1] px-3.5 py-2 rounded-full shadow-sm hover:bg-[#e6f6f2] transition">
+          Objektif
+        </a>
+        <a href="#jadual" class="text-xs sm:text-sm font-semibold text-tealBrand bg-white border border-[#cce7e1] px-3.5 py-2 rounded-full shadow-sm hover:bg-[#e6f6f2] transition">
+          Jadual
+        </a>
+        <a href="#tindakan" class="text-xs sm:text-sm font-semibold text-tealBrand bg-white border border-[#cce7e1] px-3.5 py-2 rounded-full shadow-sm hover:bg-[#e6f6f2] transition">
+          Perlu Dibuat
+        </a>
+        <a href="#faq" class="text-xs sm:text-sm font-semibold text-tealBrand bg-white border border-[#cce7e1] px-3.5 py-2 rounded-full shadow-sm hover:bg-[#e6f6f2] transition">
+          Soalan Lazim
+        </a>
+      </nav>
+    </header>
+
+    <!-- ================= OBJEKTIF PROGRAM ================= -->
+    <section id="objektif" class="mb-9 scroll-mt-4">
+      <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-navyBrand mb-3.5">
+        Objektif Program
+      </h2>
+      <div class="flex flex-col gap-3">
+        <div class="pill-card flex items-center gap-3.5 rounded-full p-2 pr-5">
+          <div class="pill-icon w-11 h-11 min-w-[2.75rem] rounded-full text-white flex items-center justify-center font-extrabold text-sm">
+            01
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-navyBrand leading-snug">Operasi Tanpa Kertas</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Kurangkan penggunaan borang fizikal dalam urusan harian jabatan.</p>
+          </div>
+        </div>
+
+        <div class="pill-card flex items-center gap-3.5 rounded-full p-2 pr-5">
+          <div class="pill-icon w-11 h-11 min-w-[2.75rem] rounded-full text-white flex items-center justify-center font-extrabold text-sm">
+            02
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-navyBrand leading-snug">Data Bersepadu</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Satu pangkalan data berpusat yang selamat untuk semua unit.</p>
+          </div>
+        </div>
+
+        <div class="pill-card flex items-center gap-3.5 rounded-full p-2 pr-5">
+          <div class="pill-icon w-11 h-11 min-w-[2.75rem] rounded-full text-white flex items-center justify-center font-extrabold text-sm">
+            03
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-navyBrand leading-snug">Tindakan Pantas</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Permudah proses kelulusan, carian fail dan semakan laporan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= JADUAL PELAKSANAAN ================= -->
+    <section id="jadual" class="mb-9 scroll-mt-4">
+      <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-navyBrand mb-3.5">
+        Jadual Pelaksanaan
+      </h2>
+      <div class="bg-white border border-[#cce7e1] rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col gap-4">
+        <div class="flex items-start gap-3.5">
+          <span class="min-w-[82px] text-center text-xs font-bold text-tealBrand bg-[#e6f6f2] px-2.5 py-1.5 rounded-lg">
+            Jan 2027
+          </span>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-navyBrand">Taklimat &amp; Audit Akses</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Semua staf perlu mengesahkan akaun dan log masuk pertama sistem baharu.</p>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100"></div>
+
+        <div class="flex items-start gap-3.5">
+          <span class="min-w-[82px] text-center text-xs font-bold text-tealBrand bg-[#e6f6f2] px-2.5 py-1.5 rounded-lg">
+            Feb 2027
+          </span>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-navyBrand">Latihan Mengikut Unit</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Bengkel praktikal setengah hari (wajib hadir mengikut jadual unit masing-masing).</p>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100"></div>
+
+        <div class="flex items-start gap-3.5">
+          <span class="min-w-[82px] text-center text-xs font-bold text-navyBrand bg-[#f6e7be] px-2.5 py-1.5 rounded-lg">
+            Mac 2027
+          </span>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-navyBrand">Pelaksanaan Penuh</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Semua urusan permohonan dan rekod beralih sepenuhnya ke portal rasmi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TINDAKAN STAF (INTERAKTIF) ================= -->
+    <section id="tindakan" class="mb-9 scroll-mt-4">
+      <div class="flex items-center justify-between mb-3.5">
+        <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-navyBrand">
+          Apa Yang Perlu Dibuat
+        </h2>
+        <span id="checklist-count" class="text-xs font-bold text-tealBrand bg-[#d8f3ec] px-2.5 py-1 rounded-full">
+          0/3 Selesai
+        </span>
+      </div>
+
+      <div class="bg-white border border-[#cce7e1] rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col gap-3">
+        <label class="flex items-start gap-3 cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition">
+          <input type="checkbox" class="task-check mt-1 w-5 h-5 accent-tealBrand rounded cursor-pointer" />
+          <span class="text-sm text-slate-700 leading-snug">
+            <strong class="text-navyBrand block">Baca &amp; fahami taklimat ini</strong>
+            Pastikan anda maklum mengenai tarikh peralihan dan objektif jabatan.
+          </span>
+        </label>
+
+        <label class="flex items-start gap-3 cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition">
+          <input type="checkbox" class="task-check mt-1 w-5 h-5 accent-tealBrand rounded cursor-pointer" />
+          <span class="text-sm text-slate-700 leading-snug">
+            <strong class="text-navyBrand block">Semak e-mel rasmi jabatan</strong>
+            Sahkan pautan pengaktifan akaun yang akan dihantar pada bulan Januari 2027.
+          </span>
+        </label>
+
+        <label class="flex items-start gap-3 cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition">
+          <input type="checkbox" class="task-check mt-1 w-5 h-5 accent-tealBrand rounded cursor-pointer" />
+          <span class="text-sm text-slate-700 leading-snug">
+            <strong class="text-navyBrand block">Tandakan tarikh latihan unit</strong>
+            Rujuk ketua unit masing-masing untuk slot bengkel praktikal Februari 2027.
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ================= SOALAN LAZIM (AKORDION) ================= -->
+    <section id="faq" class="mb-10 scroll-mt-4">
+      <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-navyBrand mb-3.5">
+        Soalan Lazim
+      </h2>
+      <div class="flex flex-col gap-2.5">
+
+        <div class="faq-item bg-white border-l-4 border-goldBrand rounded-xl shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 focus:outline-none">
+            <span class="text-sm font-bold text-navyBrand">Adakah data lama akan hilang?</span>
+            <svg class="faq-chevron w-4 h-4 text-tealBrand shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="faq-answer px-4">
+            <p class="text-xs sm:text-sm text-slate-600 pb-3.5">
+              Tidak. Semua rekod sedia ada akan dipindahkan secara berperingkat dan disemak oleh pasukan teknikal sebelum pelaksanaan penuh.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white border-l-4 border-goldBrand rounded-xl shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 focus:outline-none">
+            <span class="text-sm font-bold text-navyBrand">Perlu muat turun aplikasi baharu di telefon?</span>
+            <svg class="faq-chevron w-4 h-4 text-tealBrand shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="faq-answer px-4">
+            <p class="text-xs sm:text-sm text-slate-600 pb-3.5">
+              Tidak perlu. Portal rasmi boleh diakses terus melalui pelayar web di komputer pejabat atau telefon pintar anda.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white border-l-4 border-goldBrand rounded-xl shadow-sm overflow-hidden">
+          <button type="button" class="faq-toggle w-full text-left px-4 py-3.5 flex items-center justify-between gap-3 focus:outline-none">
+            <span class="text-sm font-bold text-navyBrand">Siapa perlu dihubungi jika tersekat?</span>
+            <svg class="faq-chevron w-4 h-4 text-tealBrand shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="faq-answer px-4">
+            <p class="text-xs sm:text-sm text-slate-600 pb-3.5">
+              Meja bantuan IT jabatan beroperasi setiap hari bekerja dari jam 8:30 pagi hingga 5:00 petang untuk sebarang bantuan teknikal.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= BUTANG UTAMA ================= -->
+    <div class="sticky bottom-4 z-20">
+      <button id="btn-confirm" type="button" class="w-full rounded-full py-4 px-6 text-base font-bold text-white shadow-lg transition transform active:scale-[0.98]" style="background: linear-gradient(90deg, #008069 0%, #00a388 100%); box-shadow: 0 8px 20px rgba(0, 128, 105, 0.35);">
+        Saya faham, teruskan
+      </button>
+    </div>
+
+    <!-- Nota Kaki -->
+    <footer class="text-center text-xs text-slate-500 mt-8">
+      © 2027 Bahagian Pengurusan &amp; Teknologi Maklumat Jabatan.
+    </footer>
+  </main>
+
+  <!-- ================= MODAL PENGESAHAN ================= -->
+  <div id="modal-overlay" class="fixed inset-0 bg-navyBrand/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-[#e2c579]">
+      <div class="w-14 h-14 mx-auto rounded-full bg-[#d8f3ec] text-tealBrand flex items-center justify-center mb-4">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </div>
+      <h3 class="text-xl font-extrabold text-navyBrand mb-2">Terima Kasih!</h3>
+      <p class="text-sm text-slate-600 mb-5">
+        Pengesahan bacaan taklimat Program Digitalisasi Jabatan anda telah direkodkan secara setempat.
+      </p>
+      <p id="modal-status" class="text-xs font-semibold text-tealBrand bg-[#e6f6f2] rounded-xl py-2 px-3 mb-5">
+        Status senarai semak: 0/3 selesai.
+      </p>
+      <button id="btn-close-modal" type="button" class="w-full rounded-full py-3 px-5 text-sm font-bold text-white bg-tealBrand hover:bg-tealBright transition">
+        Kembali ke Halaman
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= SKRIP INTERAKTIF ================= -->
+  <script>
+    // 1. Fungsi Akordion Soalan Lazim
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach((item) => {
+      const btn = item.querySelector('.faq-toggle');
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        faqItems.forEach((el) => el.classList.remove('open'));
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+
+    // 2. Fungsi Senarai Semak Tindakan Staf
+    const taskChecks = document.querySelectorAll('.task-check');
+    const checklistCount = document.getElementById('checklist-count');
+
+    function updateChecklist() {
+      const checked = document.querySelectorAll('.task-check:checked').length;
+      checklistCount.textContent = `${checked}/${taskChecks.length} Selesai`;
+      return checked;
+    }
+
+    taskChecks.forEach((checkbox) => {
+      checkbox.addEventListener('change', updateChecklist);
+    });
+
+    // 3. Fungsi Butang Utama "Saya faham, teruskan" & Modal
+    const btnConfirm = document.getElementById('btn-confirm');
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalStatus = document.getElementById('modal-status');
+    const btnCloseModal = document.getElementById('btn-close-modal');
+
+    btnConfirm.addEventListener('click', () => {
+      const checked = updateChecklist();
+      modalStatus.textContent = `Status senarai semak: ${checked}/${taskChecks.length} selesai.`;
+      modalOverlay.classList.remove('hidden');
+      modalOverlay.classList.add('flex');
+    });
+
+    btnCloseModal.addEventListener('click', () => {
+      modalOverlay.classList.add('hidden');
+      modalOverlay.classList.remove('flex');
+    });
+
+    // Tutup modal jika pengguna klik di luar kotak dialog
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        modalOverlay.classList.add('hidden');
+        modalOverlay.classList.remove('flex');
+      }
+    });
+  </script>
+</body>
+</html>
