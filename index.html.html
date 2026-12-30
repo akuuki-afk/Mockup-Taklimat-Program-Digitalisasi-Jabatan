@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mockup Taklimat Program Digitalisasi Jabatan</title>
+  <style>
+    :root {
+      --teal: #008069;
+      --teal-bright: #00a388;
+      --navy: #0a2540;
+      --navy-deep: #06182c;
+      --gold: #d9a73e;
+      --gold-soft: #f6e7be;
+      --sky: #e6f5fa;
+      --bg-page: #f0f4f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: #1e293b;
+      padding: 32px 16px 48px;
+      line-height: 1.45;
+    }
+
+    .page-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 36px;
+    }
+
+    .page-header h1 {
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .page-header p {
+      font-size: 0.92rem;
+      color: #475569;
+    }
+
+    .mockup-grid {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 48px;
+      max-width: 960px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .mockup-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 390px;
+    }
+
+    .design-label {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding: 6px 18px;
+      background: #ffffff;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 2px 6px rgba(10, 37, 64, 0.06);
+    }
+
+    /* Bingkai Telefon */
+    .phone-frame {
+      width: 100%;
+      max-width: 360px;
+      background: #0f172a;
+      border-radius: 40px;
+      padding: 12px;
+      box-shadow: 0 24px 50px rgba(10, 37, 64, 0.18), 0 4px 12px rgba(0, 0, 0, 0.12);
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 120px;
+      height: 22px;
+      background: #0f172a;
+      border-radius: 0 0 14px 14px;
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 700px;
+      border-radius: 30px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      position: relative;
+    }
+
+    .phone-screen::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* =========================================
+       REKA BENTUK A: DINAMIK & BERPIL (TERANG)
+       ========================================= */
+    .screen-a {
+      background: linear-gradient(180deg, #dff3fa 0%, #f7fcfe 35%, #ffffff 100%);
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .a-ribbon {
+      height: 14px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--teal-bright) 55%, var(--gold) 100%);
+      border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    }
+
+    .a-content {
+      padding: 26px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .a-header {
+      text-align: left;
+    }
+
+    .a-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      background: #d8f3ec;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .a-header h2 {
+      font-size: 1.38rem;
+      line-height: 1.2;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .a-header h2 span {
+      color: var(--teal);
+    }
+
+    .a-header p {
+      font-size: 0.78rem;
+      color: #475569;
+    }
+
+    .a-section-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    /* Kad Pil Inspirasi Gaya */
+    .pill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pill-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, #ffffff 0%, #fffaf0 100%);
+      border: 1.5px solid #e2c579;
+      border-radius: 999px;
+      padding: 6px 14px 6px 6px;
+      box-shadow: 0 3px 8px rgba(0, 128, 105, 0.07);
+    }
+
+    .pill-icon {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-bright), var(--teal));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 128, 105, 0.25);
+    }
+
+    .pill-text strong {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .pill-text span {
+      display: block;
+      font-size: 0.7rem;
+      color: #475569;
+      line-height: 1.25;
+    }
+
+    /* Jadual Ringkas A */
+    .a-timeline {
+      background: #ffffff;
+      border: 1px solid #cce7e1;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .a-timeline-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.74rem;
+    }
+
+    .a-date-chip {
+      min-width: 68px;
+      text-align: center;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: #e6f6f2;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+
+    .a-timeline-row div strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.75rem;
+    }
+
+    .a-timeline-row div span {
+      color: #64748b;
+      font-size: 0.7rem;
+    }
+
+    /* FAQ A */
+    .a-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .a-faq-item {
+      background: #ffffff;
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 9px 12px;
+      box-shadow: 0 2px 6px rgba(10, 37, 64, 0.05);
+    }
+
+    .a-faq-item strong {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .a-faq-item p {
+      font-size: 0.7rem;
+      color: #475569;
+    }
+
+    /* Butang Utama A */
+    .a-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--teal-bright) 100%);
+      box-shadow: 0 6px 16px rgba(0, 128, 105, 0.28);
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    /* =========================================
+       REKA BENTUK B: EKSEKUTIF & BERSTRUKTUR (KONTRAS)
+       ========================================= */
+    .screen-b {
+      background: #f8fafc;
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .b-hero {
+      background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 70%, #0d3a4f 100%);
+      color: #ffffff;
+      padding: 36px 20px 22px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .b-eyebrow {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+    }
+
+    .b-hero h2 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .b-hero p {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+    }
+
+    .b-body {
+      padding: 18px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .b-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .b-section-head span {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+    }
+
+    .b-section-head small {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    /* Grid Objektif B */
+    .b-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .b-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid var(--teal);
+      border-radius: 6px;
+      padding: 10px;
+    }
+
+    .b-stat-card.gold-top {
+      border-top-color: var(--gold);
+    }
+
+    .b-stat-card strong {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .b-stat-card p {
+      font-size: 0.68rem;
+      color: #475569;
+    }
+
+    /* Jadual B (Garis Masa Tegak) */
+    .b-steps {
+      border-left: 2px solid var(--teal);
+      margin-left: 6px;
+      padding-left: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .b-step {
+      position: relative;
+    }
+
+    .b-step::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      background: var(--gold);
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      left: -20px;
+      top: 3px;
+      box-shadow: 0 0 0 1px var(--teal);
+    }
+
+    .b-step .step-date {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .b-step strong {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--navy);
+    }
+
+    .b-step p {
+      font-size: 0.69rem;
+      color: #64748b;
+    }
+
+    /* FAQ B (Minimalis Garis Halus) */
+    .b-faq {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .b-faq-row {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .b-faq-row:last-child {
+      border-bottom: none;
+    }
+
+    .b-faq-row strong {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .b-faq-row p {
+      font-size: 0.69rem;
+      color: #475569;
+    }
+
+    /* Butang Utama B */
+    .b-btn {
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      padding: 13px 16px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--navy-deep);
+      background: linear-gradient(90deg, #e5b74c 0%, #f3d277 100%);
+      box-shadow: 0 4px 12px rgba(217, 167, 62, 0.35);
+      cursor: pointer;
+    }
+
+    /* Penerangan 3 Baris di Bawah Bingkai */
+    .design-notes {
+      width: 100%;
+      max-width: 360px;
+      margin-top: 18px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.82rem;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .design-notes div strong {
+      color: var(--navy);
+    }
+
+    /* Responsif Skrin Kecil */
+    @media (max-width: 780px) {
+      .mockup-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="page-header">
+    <h1>Perbandingan Mockup: Taklimat Program Digitalisasi</h1>
+    <p>Dua arah reka bentuk statik untuk paparan skrin utama telefon pintar. Pilih satu untuk fasa pembangunan seterusnya.</p>
+  </header>
+
+  <main class="mockup-grid">
+
+    <!-- ================= REKA BENTUK A ================= -->
+    <section class="mockup-column">
+      <div class="design-label">Reka Bentuk A</div>
+
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen screen-a">
+          <div class="a-ribbon"></div>
+          <div class="a-content">
+            <div class="a-header">
+              <span class="a-badge">Taklimat Staf Jabatan</span>
+              <h2>Program <span>Digitalisasi</span> Jabatan</h2>
+              <p>Panduan ringkas objektif, tarikh penting dan tindakan yang perlu diambil oleh semua staf.</p>
+            </div>
+
+            <div>
+              <div class="a-section-title">Objektif Program</div>
+              <div class="pill-list">
+                <div class="pill-card">
+                  <div class="pill-icon">01</div>
+                  <div class="pill-text">
+                    <strong>Operasi Tanpa Kertas</strong>
+                    <span>Kurangkan borang fizikal dalam urusan harian.</span>
+                  </div>
+                </div>
+                <div class="pill-card">
+                  <div class="pill-icon">02</div>
+                  <div class="pill-text">
+                    <strong>Data Bersepadu</strong>
+                    <span>Satu pangkalan data selamat untuk semua unit.</span>
+                  </div>
+                </div>
+                <div class="pill-card">
+                  <div class="pill-icon">03</div>
+                  <div class="pill-text">
+                    <strong>Tindakan Pantas</strong>
+                    <span>Permudah kelulusan dan semakan laporan.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="a-section-title">Jadual Pelaksanaan</div>
+              <div class="a-timeline">
+                <div class="a-timeline-row">
+                  <span class="a-date-chip">Jan 2027</span>
+                  <div>
+                    <strong>Taklimat & Audit Akses</strong>
+                    <span>Semua staf sahkan akaun sistem baharu.</span>
+                  </div>
+                </div>
+                <div class="a-timeline-row">
+                  <span class="a-date-chip">Feb 2027</span>
+                  <div>
+                    <strong>Latihan Mengikut Unit</strong>
+                    <span>Bengkel praktikal setengah hari wajib hadir.</span>
+                  </div>
+                </div>
+                <div class="a-timeline-row">
+                  <span class="a-date-chip">Mac 2027</span>
+                  <div>
+                    <strong>Pelaksanaan Penuh</strong>
+                    <span>Semua urusan beralih ke portal rasmi.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="a-section-title">Soalan Lazim</div>
+              <div class="a-faq-list">
+                <div class="a-faq-item">
+                  <strong>Adakah data lama akan hilang?</strong>
+                  <p>Tidak. Semua rekod sedia ada akan dipindahkan secara berperingkat oleh pasukan teknikal.</p>
+                </div>
+                <div class="a-faq-item">
+                  <strong>Siapa perlu dihubungi jika tersekat?</strong>
+                  <p>Meja bantuan IT jabatan beroperasi setiap hari bekerja dari 8:30 pagi hingga 5:00 petang.</p>
+                </div>
+              </div>
+            </div>
+
+            <button class="a-btn" type="button">Saya faham, teruskan</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="design-notes">
+        <div><strong>Susun atur:</strong> Menegak mengalir dengan kad berbentuk pil berikon bulat, reben lengkung di atas, dan ruang bernafas yang luas.</div>
+        <div><strong>Warna & suasana:</strong> Latar biru langit ke putih dengan hijau zamrud serta bingkai kuning emas; terasa mesra, optimis dan mudah didekati.</div>
+        <div><strong>Sesuai untuk siapa:</strong> Semua lapisan staf jabatan, termasuk pengguna yang mahukan paparan santai, jelas dan tidak terasa
